@@ -241,18 +241,23 @@
               🎲 Random
             </button>
           </div>
-          <div id="product-checkbox-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div id="product-checkbox-grid" class="grid grid-cols-2 gap-1.5">
             <!-- Populated by JS -->
           </div>
         </div>
 
-        <!-- 3. Topic / Primary Keyword + Random Button -->
+        <!-- 3. Topic / Primary Keyword + Random Button + AI Generate Topic Button -->
         <div>
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <label for="topic-input" class="block text-xs font-semibold uppercase tracking-wider text-gray-800">3. Topic / Primary Keyword</label>
-            <button type="button" onclick="randomizeTopicKeyword()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200 text-xs font-semibold transition">
-              🎲 Random
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="generateAITopicKeyword()" id="ai-topic-btn" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-900 text-white hover:bg-gray-800 text-xs font-semibold transition" title="Generate a fresh B2B SEO topic using your saved Gemini AI key">
+                ✨ AI Topic
+              </button>
+              <button type="button" onclick="randomizeTopicKeyword()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200 text-xs font-semibold transition" title="Pick from 48 curated offline B2B topics">
+                🎲 Random
+              </button>
+            </div>
           </div>
           <input type="text" id="topic-input" value="RBD coconut oil Certificate of Analysis" placeholder="e.g., RBD coconut oil bulk export specifications" class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none" required />
           <p id="topic-alignment-hint" class="text-[11px] text-gray-500 mt-1.5">Aligned with PT Bonanza Megah's verified product catalog &amp; pillar strategy.</p>
@@ -615,22 +620,59 @@
     ];
 
     const CURATED_B2B_TOPICS = [
+      // Trade and Industry Insight (16 topics across all 8 products)
       { pillar: 'Trade and Industry Insight', product: 'RBD Coconut Oil', keyword: 'RBD coconut oil Certificate of Analysis', angle: 'Verifying FFA, Peroxide Value, Lovibond color, and Iodine Value on batch COAs before bulk container loading.' },
       { pillar: 'Trade and Industry Insight', product: 'RBD Coconut Oil', keyword: 'bulk RBD coconut oil flexitank logistics', angle: 'Managing heater pads, unloading temperatures, and container cleanliness for solidified RBD coconut oil imports.' },
+      { pillar: 'Trade and Industry Insight', product: 'RBD Coconut Oil', keyword: 'RBD coconut oil third-party load-port inspection', angle: 'Structuring SGS, Intertek, or Bureau Veritas composite sampling and cleanliness checks prior to vessel sailing.' },
       { pillar: 'Trade and Industry Insight', product: 'Crude Coconut Oil', keyword: 'crude coconut oil procurement specifications', angle: 'Evaluating copra drying quality, FFA tolerances, and moisture & impurities caps for offshore refining.' },
+      { pillar: 'Trade and Industry Insight', product: 'Crude Coconut Oil', keyword: 'preventing FFA drift in bulk crude coconut oil shipping', angle: 'Controlling moisture ingress, container sealing, and discharge heating temperatures during multi-week sea voyages.' },
       { pillar: 'Trade and Industry Insight', product: 'Coconut Fatty Acid Distillate (CFAD)', keyword: 'coconut fatty acid distillate soap manufacturing', angle: 'Comparing Acid Value, Saponification Value, and drum-heating requirements for soap noodle and surfactant plants.' },
+      { pillar: 'Trade and Industry Insight', product: 'Coconut Fatty Acid Distillate (CFAD)', keyword: 'bulk CFAD export packaging and thermal handling', angle: 'Managing semi-solid CFAD viscosity in drums, IBC totes, and heated flexitanks for chemical processors.' },
       { pillar: 'Trade and Industry Insight', product: 'Copra Meal Powder', keyword: 'copra meal powder animal feed import standards', angle: 'Controlling moisture thresholds, aflatoxin limits, and woven PP bag packaging for ruminant and aqua feed mills.' },
+      { pillar: 'Trade and Industry Insight', product: 'Copra Meal Powder', keyword: 'moisture and mycotoxin prevention in copra meal exports', angle: 'Ensuring dry loading tolerances and moisture-barrier bagging to protect feed grade quality in ocean transit.' },
       { pillar: 'Trade and Industry Insight', product: 'Shortening', keyword: 'trans-fat free bakery shortening procurement', angle: 'Selecting refined vegetable oil shortenings with tailored slip melting points and beta-prime crystal stability.' },
+      { pillar: 'Trade and Industry Insight', product: 'Shortening', keyword: 'industrial shortening bag-in-box packaging and storage', angle: 'Maintaining warehouse temperature stability and crystal plasticity for commercial biscuit and cake lines.' },
       { pillar: 'Trade and Industry Insight', product: 'Margarine', keyword: 'industrial pastry margarine lamination specifications', angle: 'Matching Solid Fat Content curves and tempering temperatures for puff pastry and croissant sheeting lines.' },
+      { pillar: 'Trade and Industry Insight', product: 'Margarine', keyword: 'climate-zone grade selection for industrial bakery margarine', angle: 'Preventing oil bleed or fat tearing on automated dough sheeters across tropical and temperate facilities.' },
       { pillar: 'Trade and Industry Insight', product: 'Deep Frying Fat', keyword: 'industrial deep frying fat oxidative stability', angle: 'Extending continuous fryer oil life and reducing Total Polar Materials in instant noodle and snack production.' },
+      { pillar: 'Trade and Industry Insight', product: 'Deep Frying Fat', keyword: 'managing fryer turnover and FFA buildup in snack lines', angle: 'Starting with ultra-low FFA refined vegetable frying fats to maximize continuous production hours.' },
       { pillar: 'Trade and Industry Insight', product: 'Butter Oil Substitute (BOS)', keyword: 'butter oil substitute confectionery and bakery sourcing', angle: 'Replicating anhydrous milk fat melting behavior and sensory richness with stable refined vegetable oil formulations.' },
+
+      // Market Insight (16 topics across all 8 products)
       { pillar: 'Market Insight', product: 'RBD Coconut Oil', keyword: 'RBD coconut oil industrial demand trends', angle: 'Analyzing cross-industry demand across plant-based dairy, confectionery, and personal care alongside upstream copra supply.' },
+      { pillar: 'Market Insight', product: 'RBD Coconut Oil', keyword: 'forward contracting strategies for bulk RBD coconut oil', angle: 'Smoothing seasonal copra harvest fluctuations and freight volatility through rolling quarterly procurement commitments.' },
+      { pillar: 'Market Insight', product: 'RBD Coconut Oil', keyword: 'plant-based dairy demand for refined coconut oil', angle: 'How non-dairy creamers, vegan ice creams, and cheese analogues rely on neutral-flavored RBD coconut oil.' },
       { pillar: 'Market Insight', product: 'Crude Coconut Oil', keyword: 'crude coconut oil global supply dynamics', angle: 'Understanding how seasonal harvest cycles and competing coconut processing channels affect CNO contract pricing.' },
-      { pillar: 'Market Insight', product: 'Shortening', keyword: 'commercial bakery shortening market trends', angle: 'How industrial bakeries transition to trans-fat-free refined vegetable oil shortenings for shelf-life stability.' },
+      { pillar: 'Market Insight', product: 'Crude Coconut Oil', keyword: 'upstream copra supply factors in Indonesian coconut oil trade', angle: 'Evaluating smallholder harvest seasonality, weather sensitivity, and integrated crusher reliability.' },
+      { pillar: 'Market Insight', product: 'Coconut Fatty Acid Distillate (CFAD)', keyword: 'lauric fatty acid distillate demand in detergent manufacturing', angle: 'How biodegradable surfactant and laundry soap producers source CFAD as a cost-efficient lauric feedstock.' },
+      { pillar: 'Market Insight', product: 'Coconut Fatty Acid Distillate (CFAD)', keyword: 'oleochemical feedstock trends for physical refining co-products', angle: 'Assessing global fatty acid splitting demand and refinery co-product availability.' },
       { pillar: 'Market Insight', product: 'Copra Meal Powder', keyword: 'copra meal powder aquaculture and dairy feed demand', angle: 'Optimizing livestock and shrimp feed ration costs using finely milled botanical protein ingredients.' },
+      { pillar: 'Market Insight', product: 'Copra Meal Powder', keyword: 'botanical bypass protein trends in commercial dairy nutrition', angle: 'Evaluating copra meal powder inclusion rates when soybean meal and feed energy prices fluctuate.' },
+      { pillar: 'Market Insight', product: 'Shortening', keyword: 'commercial bakery shortening market trends', angle: 'How industrial bakeries transition to trans-fat-free refined vegetable oil shortenings for shelf-life stability.' },
+      { pillar: 'Market Insight', product: 'Shortening', keyword: 'clean-label reformulation in industrial biscuit and cream fats', angle: 'Meeting global regulatory trans-fat limits while preserving aeration and snap in packaged baked goods.' },
+      { pillar: 'Market Insight', product: 'Margarine', keyword: 'industrial lamination fats growth in frozen bakery supply chains', angle: 'Supporting par-baked croissants and puff pastries with consistent vegetable oil margarine emulsions.' },
+      { pillar: 'Market Insight', product: 'Deep Frying Fat', keyword: 'high-stability frying fat trends in instant noodle manufacturing', angle: 'Balancing fryer oil longevity with extended retail shelf life for fried snacks and instant noodles.' },
+      { pillar: 'Market Insight', product: 'Deep Frying Fat', keyword: 'QSR and foodservice demand for low-smoke frying fats', angle: 'Reducing oil discard rates and flavor carryover across high-throughput commercial frying operations.' },
+      { pillar: 'Market Insight', product: 'Butter Oil Substitute (BOS)', keyword: 'butter oil substitute adoption in cost-sensitive bakery lines', angle: 'How biscuit and confectionery manufacturers stabilize ingredient budgets against volatile dairy butterfat prices.' },
+      { pillar: 'Market Insight', product: 'Butter Oil Substitute (BOS)', keyword: 'recombined dairy and confectionery demand for butter oil substitutes', angle: 'Delivering consistent melting profiles and golden appearance in filled milk and sweet baked goods.' },
+
+      // Product knowledge (16 topics across all 8 products)
       { pillar: 'Product knowledge', product: 'RBD Coconut Oil', keyword: 'RBD coconut oil fatty acid profile and melting point', angle: 'Explaining lauric and myristic acid composition, Codex CXS 210-1999 standards, and 24°C–26°C melting behavior.' },
-      { pillar: 'Product knowledge', product: 'Margarine', keyword: 'industrial margarine solid fat content and plasticity', angle: 'Understanding emulsion structure, fat phase melting curves, and climate-zone grade selection for bakeries.' },
-      { pillar: 'Product knowledge', product: 'Butter Oil Substitute (BOS)', keyword: 'butter oil substitute functional properties in baking', angle: 'How controlled refined vegetable oil blending delivers palate melt release and golden crumb structure.' }
+      { pillar: 'Product knowledge', product: 'RBD Coconut Oil', keyword: 'how physical and chemical refining purify RBD coconut oil', angle: 'Detailing degumming, neutralization, activated-clay bleaching, and vacuum steam deodorization stages.' },
+      { pillar: 'Product knowledge', product: 'RBD Coconut Oil', keyword: 'understanding Iodine Value and Saponification Value in coconut oil', angle: 'How incoming QA laboratories verify coconut oil purity and medium-chain triglyceride structure.' },
+      { pillar: 'Product knowledge', product: 'Crude Coconut Oil', keyword: 'crude coconut oil mechanical extraction and chemical profile', angle: 'How expeller pressing of dried copra determines initial FFA, color, and refining yield potential.' },
+      { pillar: 'Product knowledge', product: 'Crude Coconut Oil', keyword: 'distinguishing crude coconut oil from RBD coconut oil for B2B buyers', angle: 'Comparing unrefined copra-pressed feedstock with fully refined, neutral-flavored edible oil.' },
+      { pillar: 'Product knowledge', product: 'Coconut Fatty Acid Distillate (CFAD)', keyword: 'chemical properties of Coconut Fatty Acid Distillate (CFAD)', angle: 'Understanding Acid Value, Saponification Value, titer point, and lauric acid concentration in CFAD.' },
+      { pillar: 'Product knowledge', product: 'Coconut Fatty Acid Distillate (CFAD)', keyword: 'how vacuum deodorization produces CFAD during physical refining', angle: 'Explaining steam stripping mechanics and why CFAD saponifies rapidly in soap manufacturing.' },
+      { pillar: 'Product knowledge', product: 'Copra Meal Powder', keyword: 'nutritional composition of finely milled Copra Meal Powder', angle: 'Analyzing crude protein, residual coconut fat energy, dietary fiber, and particle size uniformity.' },
+      { pillar: 'Product knowledge', product: 'Copra Meal Powder', keyword: 'why particle fineness matters in compound feed pelleting', angle: 'Comparing finely ground Copra Meal Powder with coarse expeller cake in automated feed mill dosing.' },
+      { pillar: 'Product knowledge', product: 'Shortening', keyword: 'beta-prime crystal structure and Solid Fat Content in shortening', angle: 'How controlled texturization and tempering create aeration volume and smooth mouthfeel in bakery shortenings.' },
+      { pillar: 'Product knowledge', product: 'Shortening', keyword: 'selecting slip melting points for cake, bread, and cream shortenings', angle: 'Matching refined vegetable oil shortening rheology to specific commercial mixing and baking lines.' },
+      { pillar: 'Product knowledge', product: 'Margarine', keyword: 'industrial margarine solid fat content and plasticity', angle: 'Understanding water-in-oil emulsion structure, fat phase melting curves, and mechanical sheeting performance.' },
+      { pillar: 'Product knowledge', product: 'Margarine', keyword: 'role of emulsification and tempering in pastry margarine', angle: 'How controlled chilling and working prevent fat cracking or oil squeeze-out during dough lamination.' },
+      { pillar: 'Product knowledge', product: 'Deep Frying Fat', keyword: 'thermal and oxidative stability mechanics in Deep Frying Fat', angle: 'How low initial FFA, low Peroxide Value, and controlled saturation resist polymerization at 180°C.' },
+      { pillar: 'Product knowledge', product: 'Butter Oil Substitute (BOS)', keyword: 'butter oil substitute functional properties in baking', angle: 'How controlled refined vegetable oil blending delivers palate melt release and golden crumb structure.' },
+      { pillar: 'Product knowledge', product: 'Butter Oil Substitute (BOS)', keyword: 'melting curve and sensory engineering of Butter Oil Substitute', angle: 'Replicating the 32°C–37°C body-temperature melt release of dairy butterfat for cookies and confectionery.' }
     ];
 
     // =========================================================================
@@ -1408,6 +1450,7 @@
       const activeKey = getBrowserApiKey();
       const labelEl = document.getElementById('api-mode-label');
       const subEl = document.getElementById('sidebar-engine-subtitle');
+      const aiTopicBtn = document.getElementById('ai-topic-btn');
       if (labelEl) {
         labelEl.textContent = activeKey ? 'Mode: Live AI Key Active' : 'Mode: Offline (Set API Key)';
       }
@@ -1415,6 +1458,13 @@
         subEl.textContent = activeKey
           ? 'Live Gemini AI enabled (with automatic offline fallback)'
           : 'Offline engine active — or click Mode in header to add AI key';
+      }
+      if (aiTopicBtn) {
+        if (activeKey) {
+          aiTopicBtn.classList.remove('hidden');
+        } else {
+          aiTopicBtn.classList.add('hidden');
+        }
       }
     }
 
@@ -1517,63 +1567,81 @@
       const grid = document.getElementById('product-checkbox-grid');
       if (!grid) return;
       grid.innerHTML = VERIFIED_PRODUCTS.map((prod, idx) => {
-        const checked = idx === 0 ? 'checked' : '';
+        const isChecked = idx === 0;
         return `
-          <label class="flex items-start gap-2 p-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 cursor-pointer transition">
-            <input type="checkbox" name="product-focus" value="${escapeHTML(prod.name)}" ${checked} class="mt-0.5 rounded border-gray-400 text-gray-900 focus:ring-gray-900" />
-            <div class="leading-tight">
-              <div class="text-xs font-semibold text-gray-900">${escapeHTML(prod.name)}</div>
-              <div class="text-[10px] text-gray-500 mt-0.5">${escapeHTML(prod.short)}</div>
-            </div>
+          <label class="flex items-center gap-2 p-2 rounded-lg border ${isChecked ? 'border-gray-900 bg-gray-100' : 'border-gray-300 bg-white'} hover:bg-gray-50 cursor-pointer text-xs">
+            <input type="checkbox" name="product-focus" value="${escapeHTML(prod.name)}" ${isChecked ? 'checked' : ''} onchange="updateProductCheckboxStyles()" class="rounded border-gray-400 text-gray-900 focus:ring-gray-900" />
+            <span class="font-medium text-gray-900 leading-tight">${escapeHTML(prod.name)}</span>
           </label>
         `;
       }).join('');
     }
 
-    function selectSingleProduct(productName) {
-      const checkboxes = document.querySelectorAll('input[name="product-focus"]');
-      checkboxes.forEach(cb => {
-        cb.checked = (cb.value === productName);
+    function updateProductCheckboxStyles() {
+      document.querySelectorAll('input[name="product-focus"]').forEach(cb => {
+        const lbl = cb.closest('label');
+        if (!lbl) return;
+        if (cb.checked) {
+          lbl.classList.remove('border-gray-300', 'bg-white');
+          lbl.classList.add('border-gray-900', 'bg-gray-100');
+        } else {
+          lbl.classList.remove('border-gray-900', 'bg-gray-100');
+          lbl.classList.add('border-gray-300', 'bg-white');
+        }
       });
+    }
+
+    function selectSingleProduct(productName) {
+      document.querySelectorAll('input[name="product-focus"]').forEach(cb => {
+        cb.checked = cb.value === productName;
+      });
+      updateProductCheckboxStyles();
     }
 
     function randomizeProductFocus() {
       let nextIdx = Math.floor(Math.random() * VERIFIED_PRODUCTS.length);
-      if (nextIdx === lastRandomProductIndex && VERIFIED_PRODUCTS.length > 1) {
+      if (VERIFIED_PRODUCTS.length > 1 && nextIdx === lastRandomProductIndex) {
         nextIdx = (nextIdx + 1) % VERIFIED_PRODUCTS.length;
       }
       lastRandomProductIndex = nextIdx;
-      const chosen = VERIFIED_PRODUCTS[nextIdx];
-      selectSingleProduct(chosen.name);
-      showToast(`Product focus set to: ${chosen.name}`);
+      const chosenProd = VERIFIED_PRODUCTS[nextIdx];
+      selectSingleProduct(chosenProd.name);
+      showToast(`Product Focus: ${chosenProd.name}`);
     }
 
-    function getUnblockedTopics(filterPillar = null, filterProduct = null) {
+    function getUnblockedTopics(pillarFilter, productFilter) {
       const blockedLower = existingArticles.map(t => t.toLowerCase());
-      let pool = CURATED_B2B_TOPICS.filter(item => {
+      let matches = CURATED_B2B_TOPICS.filter(item => {
         const kwLower = item.keyword.toLowerCase();
-        return !blockedLower.some(b => b.includes(kwLower) || kwLower.includes(b));
+        const isBlocked = blockedLower.some(b => b.includes(kwLower) || kwLower.includes(b));
+        if (isBlocked) return false;
+        if (pillarFilter && item.pillar !== pillarFilter) return false;
+        if (productFilter && item.product !== productFilter) return false;
+        return true;
       });
-      if (filterPillar) {
-        const byPillar = pool.filter(t => t.pillar === filterPillar);
-        if (byPillar.length > 0) pool = byPillar;
+
+      if (matches.length === 0 && pillarFilter) {
+        matches = CURATED_B2B_TOPICS.filter(item => item.pillar === pillarFilter);
       }
-      if (filterProduct) {
-        const byProd = pool.filter(t => t.product === filterProduct);
-        if (byProd.length > 0) pool = byProd;
+      if (matches.length === 0) {
+        matches = [...CURATED_B2B_TOPICS];
       }
-      return pool.length > 0 ? pool : CURATED_B2B_TOPICS;
+      return matches;
     }
 
     function randomizeTopicKeyword() {
-      const currentPillar = document.getElementById('pillar-select')?.value;
+      const currentPillar = document.getElementById('pillar-select')?.value || '';
       const checkedProducts = Array.from(document.querySelectorAll('input[name="product-focus"]:checked')).map(cb => cb.value);
-      const primaryProduct = checkedProducts[0] || null;
+      const activeProduct = checkedProducts.length === 1 ? checkedProducts[0] : null;
 
-      let pool = getUnblockedTopics(currentPillar, primaryProduct);
+      let pool = getUnblockedTopics(currentPillar, activeProduct);
+      if (pool.length <= 1 && activeProduct) {
+        pool = getUnblockedTopics(currentPillar, null);
+      }
       if (pool.length > 1) {
         pool = pool.filter(item => item.keyword !== lastRandomTopicText);
       }
+
       const pick = pool[Math.floor(Math.random() * pool.length)];
       lastRandomTopicText = pick.keyword;
 
@@ -1581,7 +1649,82 @@
       document.getElementById('concern-input').value = pick.angle;
       selectSingleProduct(pick.product);
       updateTopicAlignmentDisplay();
-      showToast(`Topic randomized for ${pick.product}`);
+      showToast(`🎲 Random Topic (${pick.product}): ${pick.keyword}`);
+    }
+
+    async function generateAITopicKeyword() {
+      const activeKey = getBrowserApiKey();
+      if (!activeKey) {
+        toggleApiKeyModal(true);
+        showToast('Enter your Gemini API key first to use AI Topic generation.', true);
+        return;
+      }
+
+      const currentPillar = document.getElementById('pillar-select')?.value || 'Trade and Industry Insight';
+      const checkedProducts = Array.from(document.querySelectorAll('input[name="product-focus"]:checked')).map(cb => cb.value);
+      const selectedProduct = checkedProducts[0] || VERIFIED_PRODUCTS[Math.floor(Math.random() * VERIFIED_PRODUCTS.length)].name;
+      const market = document.getElementById('market-select')?.value || 'Global / General International Trade';
+
+      const btn = document.getElementById('ai-topic-btn');
+      const originalText = btn ? btn.innerHTML : '✨ AI Topic';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Thinking...';
+      }
+
+      try {
+        const prompt = `Generate ONE original, non-duplicate B2B SEO primary keyword and technical buyer angle for PT Bonanza Megah (Indonesian manufacturer of coconut oil and specialty fats since 1972).
+- Content Pillar: ${currentPillar}
+- Product Focus: ${selectedProduct}
+- Regional Focus: ${market}
+- Do NOT repeat any of these existing or blocked topics: ${existingArticles.join(' | ')} | ${lastRandomTopicText}
+- CRITICAL RULE: If the product is Shortening, Margarine, Deep Frying Fat, or Butter Oil Substitute (BOS), describe it strictly as formulated from refined/processed vegetable oils — NEVER mention palm or coconut.`;
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  keyword: { type: 'STRING' },
+                  angle: { type: 'STRING' }
+                },
+                required: ['keyword', 'angle']
+              }
+            }
+          })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!raw) throw new Error('Empty response');
+
+        const parsed = JSON.parse(raw);
+        if (parsed.keyword) {
+          lastRandomTopicText = parsed.keyword;
+          document.getElementById('topic-input').value = parsed.keyword;
+          if (parsed.angle) {
+            document.getElementById('concern-input').value = parsed.angle;
+          }
+          selectSingleProduct(selectedProduct);
+          updateTopicAlignmentDisplay();
+          showToast(`✨ AI Topic generated for ${selectedProduct}!`);
+        }
+      } catch (err) {
+        showToast(`AI Topic unavailable (${err.message}). Using offline randomizer instead.`, true);
+        randomizeTopicKeyword();
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      }
     }
 
     function randomizeEntireBrief() {
